@@ -1,0 +1,17 @@
+{
+  "name": "budorbit-landing",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Landing Budorbit + formularz demo z wysylka SMTP",
+  "type": "module",
+  "engines": {
+    "node": ">=20"
+  },
+  "scripts": {
+    "start": "node server.js"
+  },
+  "dependencies": {
+    "express": "^4.21.2",
+    "nodemailer": "^9.0.3"
+  }
+}

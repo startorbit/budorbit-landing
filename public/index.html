@@ -45,7 +45,7 @@
       Budorbit
     </a>
     <nav aria-label="Główna">
-      <a class="btn btn-gold" href="mailto:kontakt@budorbit.pl?subject=Demo%20Budorbit">Umów demo</a>
+      <a class="btn btn-gold" href="#demo">Umów demo</a>
     </nav>
   </div>
 </header>
@@ -57,7 +57,7 @@
       <h1>Twój klient widzi postęp. Ty masz dowód wykonania.</h1>
       <p class="hero-subtitle">Budorbit to portal obsługi klienta dla salonów drzwi i firm wykończeniowych. Klient śledzi swoje zlecenie online, montażysta dokumentuje pracę zdjęciami, a Ty kończysz każdą reklamację jednym linkiem.</p>
       <div class="hero-cta">
-        <a class="btn btn-gold" href="mailto:kontakt@budorbit.pl?subject=Demo%20Budorbit">Umów demo</a>
+        <a class="btn btn-gold" href="#demo">Umów demo</a>
         <a class="btn btn-outline" href="#jak-dziala">Zobacz, jak działa</a>
       </div>
       <p class="hero-note">Wdrożenie w tydzień · Bez umowy na lata · Polski produkt</p>
@@ -151,9 +151,53 @@
           <li>Rozliczenia montażystów za sztukę</li>
           <li>Bez umowy na lata — płacisz miesięcznie</li>
         </ul>
-        <a class="btn btn-gold" href="mailto:kontakt@budorbit.pl?subject=Demo%20Budorbit">Umów demo</a>
+        <a class="btn btn-gold" href="#demo">Umów demo</a>
       </div>
       <p class="price-note">Cena pilotażowa dla pierwszych 10 salonów.</p>
+    </div>
+  </section>
+
+  <section class="section section-light" id="demo">
+    <div class="container">
+      <h2>Umów demo — 20 minut, bez zobowiązań</h2>
+      <p class="demo-intro">Pokażemy Ci portal na Twoim przykładzie: jak wygląda zlecenie u klienta, jak montażysta robi fotorelację i jak wygląda dowód wykonania. Zostaw kontakt — odezwiemy się w ciągu 24 godzin.</p>
+
+      <form id="demo-form" class="demo-form" method="post" action="/api/demo" novalidate>
+        <div class="form-row">
+          <label for="demo-name">Imię i nazwisko</label>
+          <input type="text" id="demo-name" name="name" autocomplete="name" required minlength="2" maxlength="100">
+        </div>
+        <div class="form-row">
+          <label for="demo-company">Nazwa salonu / firmy</label>
+          <input type="text" id="demo-company" name="company" autocomplete="organization" required minlength="2" maxlength="120">
+        </div>
+        <div class="form-row">
+          <label for="demo-email">E-mail</label>
+          <input type="email" id="demo-email" name="email" autocomplete="email" required maxlength="160">
+        </div>
+        <div class="form-row">
+          <label for="demo-phone">Telefon (opcjonalnie)</label>
+          <input type="tel" id="demo-phone" name="phone" autocomplete="tel" maxlength="30">
+        </div>
+        <div class="form-row">
+          <label for="demo-message">Wiadomość (opcjonalnie)</label>
+          <textarea id="demo-message" name="message" rows="4" maxlength="2000"></textarea>
+        </div>
+
+        <div class="form-honeypot" aria-hidden="true">
+          <label for="demo-website">Strona www</label>
+          <input type="text" id="demo-website" name="website" tabindex="-1" autocomplete="off">
+        </div>
+        <input type="hidden" name="ts" id="demo-ts" value="">
+
+        <div class="form-row form-consent">
+          <input type="checkbox" id="demo-consent" name="consent" required aria-describedby="demo-consent-text">
+          <label for="demo-consent" id="demo-consent-text">Zgadzam się na kontakt w sprawie demo. Administratorem danych jest Budorbit; dane wykorzystamy wyłącznie do kontaktu handlowego i usuniemy na żądanie.</label>
+        </div>
+
+        <button type="submit" class="btn btn-gold" id="demo-submit">Wyślij zgłoszenie</button>
+      </form>
+      <div id="demo-form-message" class="form-message" role="alert" hidden></div>
     </div>
   </section>
 
@@ -191,6 +235,76 @@
     <p class="footer-links"><a href="https://zukowscy.budorbit.pl" rel="nofollow">Panel klienta</a></p>
   </div>
 </footer>
+
+<script>
+(function () {
+  var tsField = document.getElementById('demo-ts');
+  if (tsField) {
+    tsField.value = String(Date.now());
+  }
+
+  var form = document.getElementById('demo-form');
+  if (!form) return;
+
+  var submitBtn = document.getElementById('demo-submit');
+  var messageBox = document.getElementById('demo-form-message');
+  var submitLabel = submitBtn ? submitBtn.textContent : 'Wyślij zgłoszenie';
+
+  function showMessage(text, isError) {
+    if (!messageBox) return;
+    messageBox.hidden = false;
+    messageBox.textContent = text;
+    messageBox.classList.toggle('form-message-error', !!isError);
+  }
+
+  form.addEventListener('submit', function (event) {
+    event.preventDefault();
+
+    if (messageBox) {
+      messageBox.hidden = true;
+      messageBox.classList.remove('form-message-error');
+    }
+    if (submitBtn) {
+      submitBtn.disabled = true;
+      submitBtn.textContent = 'Wysyłanie…';
+    }
+
+    var formData = new FormData(form);
+    var payload = { consent: formData.has('consent') };
+    formData.forEach(function (value, key) {
+      if (key !== 'consent') {
+        payload[key] = value;
+      }
+    });
+
+    fetch('/api/demo', {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json', 'Accept': 'application/json' },
+      body: JSON.stringify(payload),
+    })
+      .then(function (res) {
+        return res.json().then(function (data) {
+          return { ok: res.ok, data: data };
+        });
+      })
+      .then(function (result) {
+        if (result.data && result.data.ok) {
+          form.hidden = true;
+          showMessage('Dziękujemy — odezwiemy się w ciągu 24 godzin.', false);
+        } else {
+          throw new Error((result.data && result.data.error) || 'Wystąpił błąd. Spróbuj ponownie.');
+        }
+      })
+      .catch(function (err) {
+        if (submitBtn) {
+          submitBtn.disabled = false;
+          submitBtn.textContent = submitLabel;
+        }
+        showMessage(err.message || 'Wystąpił błąd. Spróbuj ponownie.', true);
+      });
+  });
+})();
+</script>
 
 </body>
 </html>

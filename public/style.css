@@ -342,6 +342,124 @@ h2 {
   margin-top: 20px;
 }
 
+/* Demo form */
+.demo-intro {
+  max-width: 640px;
+  margin: 0 auto 40px;
+  text-align: center;
+  color: var(--muted);
+  font-size: 1.05rem;
+}
+
+.demo-form {
+  max-width: 560px;
+  margin: 0 auto;
+  background: var(--white);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  padding: 32px;
+  box-shadow: 0 20px 40px -24px rgba(15, 23, 42, 0.25);
+}
+
+.form-row {
+  margin-bottom: 20px;
+}
+
+.form-row label {
+  display: block;
+  font-weight: 600;
+  margin-bottom: 8px;
+  font-size: 0.95rem;
+}
+
+.form-row input[type="text"],
+.form-row input[type="email"],
+.form-row input[type="tel"],
+.form-row textarea {
+  width: 100%;
+  padding: 12px 14px;
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  font-family: inherit;
+  font-size: 1rem;
+  color: var(--text);
+  background: var(--white);
+}
+
+.form-row textarea {
+  resize: vertical;
+}
+
+.form-row input:focus-visible,
+.form-row textarea:focus-visible {
+  outline: 3px solid var(--gold-light);
+  outline-offset: 2px;
+  border-color: var(--gold);
+}
+
+.form-row input:invalid:not(:placeholder-shown) {
+  border-color: #dc2626;
+}
+
+/* Honeypot: hidden from sighted users, still reachable by bots — never display:none */
+.form-honeypot {
+  position: absolute;
+  left: -9999px;
+  top: auto;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+}
+
+.form-consent {
+  display: flex;
+  align-items: flex-start;
+  gap: 10px;
+}
+
+.form-consent input[type="checkbox"] {
+  margin-top: 4px;
+  flex-shrink: 0;
+  width: 18px;
+  height: 18px;
+}
+
+.form-consent label {
+  margin: 0;
+  font-weight: 400;
+  font-size: 0.9rem;
+  color: var(--muted);
+}
+
+.demo-form .btn {
+  width: 100%;
+  text-align: center;
+  border: none;
+}
+
+.demo-form .btn:disabled {
+  opacity: 0.7;
+  cursor: not-allowed;
+}
+
+.form-message {
+  max-width: 560px;
+  margin: 20px auto 0;
+  padding: 16px 20px;
+  border-radius: var(--radius);
+  text-align: center;
+  font-weight: 600;
+  background: #ecfdf5;
+  color: #047857;
+  border: 1px solid #a7f3d0;
+}
+
+.form-message-error {
+  background: #fef2f2;
+  color: #dc2626;
+  border-color: #fecaca;
+}
+
 /* FAQ */
 .faq-list {
   max-width: 720px;
